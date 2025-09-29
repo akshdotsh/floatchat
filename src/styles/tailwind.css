@@ -1,0 +1,335 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Background Colors */
+    --color-background: #FAFBFC; /* gray-50 */
+    --color-foreground: #0F172A; /* slate-900 */
+    --color-card: #FFFFFF; /* white */
+    --color-card-foreground: #0F172A; /* slate-900 */
+    --color-popover: #FFFFFF; /* white */
+    --color-popover-foreground: #0F172A; /* slate-900 */
+    --color-muted: #F1F5F9; /* slate-100 */
+    --color-muted-foreground: #64748B; /* slate-500 */
+    
+    /* Border and Input */
+    --color-border: #E2E8F0; /* slate-200 */
+    --color-input: #FFFFFF; /* white */
+    --color-ring: #64FFDA; /* custom-teal */
+    
+    /* Brand Colors */
+    --color-primary: #0A192F; /* custom-navy */
+    --color-primary-foreground: #FFFFFF; /* white */
+    --color-secondary: #1E293B; /* slate-800 */
+    --color-secondary-foreground: #F8FAFC; /* slate-50 */
+    
+    /* Accent Colors */
+    --color-accent: #64FFDA; /* custom-teal */
+    --color-accent-foreground: #0A192F; /* custom-navy */
+    
+    /* Status Colors */
+    --color-success: #10B981; /* emerald-500 */
+    --color-success-foreground: #FFFFFF; /* white */
+    --color-warning: #F59E0B; /* amber-500 */
+    --color-warning-foreground: #FFFFFF; /* white */
+    --color-error: #EF4444; /* red-500 */
+    --color-error-foreground: #FFFFFF; /* white */
+    --color-destructive: #EF4444; /* red-500 */
+    --color-destructive-foreground: #FFFFFF; /* white */
+    
+    /* Surface Colors */
+    --color-surface: #F1F5F9; /* slate-100 */
+    --color-surface-foreground: #0F172A; /* slate-900 */
+    
+    /* Text Colors */
+    --color-text-primary: #0F172A; /* slate-900 */
+    --color-text-secondary: #64748B; /* slate-500 */
+    
+    /* Brand Specific */
+    --color-ocean-deep: #0A192F; /* custom-navy */
+    --color-ocean-surface: #1E293B; /* slate-800 */
+    --color-discovery-teal: #64FFDA; /* custom-teal */
+    --color-breakthrough-orange: #FF8C00; /* custom-orange */
+    --color-research-blue: #3B82F6; /* blue-500 */
+    
+    /* Spacing */
+    --spacing-xs: 0.25rem; /* 4px */
+    --spacing-sm: 0.5rem; /* 8px */
+    --spacing-md: 1rem; /* 16px */
+    --spacing-lg: 1.5rem; /* 24px */
+    --spacing-xl: 2rem; /* 32px */
+    --spacing-2xl: 3rem; /* 48px */
+    
+    /* Border Radius */
+    --radius-sm: 0.25rem; /* 4px */
+    --radius-md: 0.5rem; /* 8px */
+    --radius-lg: 0.75rem; /* 12px */
+    --radius-xl: 1rem; /* 16px */
+    
+    /* Shadows */
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  }
+
+  .dark {
+    /* Dark mode background colors */
+    --color-background: #0A0A0A; /* near-black */
+    --color-foreground: #FAFAFA; /* near-white */
+    --color-card: #1A1A1A; /* dark gray */
+    --color-card-foreground: #FAFAFA; /* near-white */
+    --color-popover: #1A1A1A; /* dark gray */
+    --color-popover-foreground: #FAFAFA; /* near-white */
+    --color-muted: #262626; /* dark gray */
+    --color-muted-foreground: #A3A3A3; /* gray-400 */
+    
+    /* Dark mode border and input */
+    --color-border: #404040; /* gray-700 */
+    --color-input: #1A1A1A; /* dark gray */
+    --color-ring: #64FFDA; /* custom-teal - keep accent */
+    
+    /* Dark mode brand colors */
+    --color-primary: #64FFDA; /* custom-teal - brighter in dark */
+    --color-primary-foreground: #0A0A0A; /* near-black */
+    --color-secondary: #404040; /* gray-700 */
+    --color-secondary-foreground: #FAFAFA; /* near-white */
+    
+    /* Dark mode accent colors */
+    --color-accent: #64FFDA; /* custom-teal */
+    --color-accent-foreground: #0A0A0A; /* near-black */
+    
+    /* Dark mode status colors - keep same for consistency */
+    --color-success: #10B981; /* emerald-500 */
+    --color-success-foreground: #FFFFFF; /* white */
+    --color-warning: #F59E0B; /* amber-500 */
+    --color-warning-foreground: #FFFFFF; /* white */
+    --color-error: #EF4444; /* red-500 */
+    --color-error-foreground: #FFFFFF; /* white */
+    --color-destructive: #EF4444; /* red-500 */
+    --color-destructive-foreground: #FFFFFF; /* white */
+    
+    /* Dark mode surface colors */
+    --color-surface: #262626; /* dark gray */
+    --color-surface-foreground: #FAFAFA; /* near-white */
+    
+    /* Dark mode text colors */
+    --color-text-primary: #FAFAFA; /* near-white */
+    --color-text-secondary: #A3A3A3; /* gray-400 */
+    
+    /* Dark mode brand specific */
+    --color-ocean-deep: #0A0A0A; /* near-black */
+    --color-ocean-surface: #1A1A1A; /* dark gray */
+    --color-discovery-teal: #64FFDA; /* custom-teal */
+    --color-breakthrough-orange: #FF8C00; /* custom-orange */
+    --color-research-blue: #3B82F6; /* blue-500 */
+    
+    /* Dark mode shadows */
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4), 0 2px 4px -1px rgba(0, 0, 0, 0.3);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.4), 0 4px 6px -2px rgba(0, 0, 0, 0.3);
+    --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.4), 0 10px 10px -5px rgba(0, 0, 0, 0.2);
+  }
+
+  .accessibility {
+    /* High contrast accessibility mode - Light theme */
+    --color-background: #FFFFFF; /* pure white */
+    --color-foreground: #000000; /* pure black */
+    --color-card: #FFFFFF; /* pure white */
+    --color-card-foreground: #000000; /* pure black */
+    --color-popover: #FFFFFF; /* pure white */
+    --color-popover-foreground: #000000; /* pure black */
+    --color-muted: #F0F0F0; /* light gray */
+    --color-muted-foreground: #000000; /* pure black */
+    
+    /* High contrast border and input */
+    --color-border: #000000; /* pure black */
+    --color-input: #FFFFFF; /* pure white */
+    --color-ring: #0000FF; /* pure blue for focus */
+    
+    /* High contrast brand colors */
+    --color-primary: #0000FF; /* pure blue */
+    --color-primary-foreground: #FFFFFF; /* pure white */
+    --color-secondary: #808080; /* medium gray */
+    --color-secondary-foreground: #000000; /* pure black */
+    
+    /* High contrast accent colors */
+    --color-accent: #0000FF; /* pure blue */
+    --color-accent-foreground: #FFFFFF; /* pure white */
+    
+    /* High contrast status colors */
+    --color-success: #008000; /* pure green */
+    --color-success-foreground: #FFFFFF; /* pure white */
+    --color-warning: #FF8000; /* pure orange */
+    --color-warning-foreground: #000000; /* pure black */
+    --color-error: #FF0000; /* pure red */
+    --color-error-foreground: #FFFFFF; /* pure white */
+    --color-destructive: #FF0000; /* pure red */
+    --color-destructive-foreground: #FFFFFF; /* pure white */
+    
+    /* High contrast surface colors */
+    --color-surface: #F0F0F0; /* light gray */
+    --color-surface-foreground: #000000; /* pure black */
+    
+    /* High contrast text colors */
+    --color-text-primary: #000000; /* pure black */
+    --color-text-secondary: #000000; /* pure black */
+    
+    /* High contrast brand specific */
+    --color-ocean-deep: #000000; /* pure black */
+    --color-ocean-surface: #808080; /* medium gray */
+    --color-discovery-teal: #0000FF; /* pure blue */
+    --color-breakthrough-orange: #FF8000; /* pure orange */
+    --color-research-blue: #0000FF; /* pure blue */
+    
+    /* High contrast shadows */
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.8);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.8), 0 2px 4px -1px rgba(0, 0, 0, 0.8);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.8), 0 4px 6px -2px rgba(0, 0, 0, 0.8);
+    --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.8), 0 10px 10px -5px rgba(0, 0, 0, 0.8);
+  }
+
+  .dark.accessibility {
+    /* High contrast accessibility mode - Dark theme */
+    --color-background: #000000; /* pure black */
+    --color-foreground: #FFFFFF; /* pure white */
+    --color-card: #000000; /* pure black */
+    --color-card-foreground: #FFFFFF; /* pure white */
+    --color-popover: #000000; /* pure black */
+    --color-popover-foreground: #FFFFFF; /* pure white */
+    --color-muted: #1A1A1A; /* dark gray */
+    --color-muted-foreground: #FFFFFF; /* pure white */
+    
+    /* High contrast border and input */
+    --color-border: #FFFFFF; /* pure white */
+    --color-input: #000000; /* pure black */
+    --color-ring: #00FFFF; /* cyan for focus */
+    
+    /* High contrast brand colors */
+    --color-primary: #00FFFF; /* cyan */
+    --color-primary-foreground: #000000; /* pure black */
+    --color-secondary: #808080; /* medium gray */
+    --color-secondary-foreground: #FFFFFF; /* pure white */
+    
+    /* High contrast accent colors */
+    --color-accent: #00FFFF; /* cyan */
+    --color-accent-foreground: #000000; /* pure black */
+    
+    /* High contrast status colors */
+    --color-success: #00FF00; /* lime green */
+    --color-success-foreground: #000000; /* pure black */
+    --color-warning: #FFFF00; /* yellow */
+    --color-warning-foreground: #000000; /* pure black */
+    --color-error: #FF0000; /* pure red */
+    --color-error-foreground: #FFFFFF; /* pure white */
+    --color-destructive: #FF0000; /* pure red */
+    --color-destructive-foreground: #FFFFFF; /* pure white */
+    
+    /* High contrast surface colors */
+    --color-surface: #1A1A1A; /* dark gray */
+    --color-surface-foreground: #FFFFFF; /* pure white */
+    
+    /* High contrast text colors */
+    --color-text-primary: #FFFFFF; /* pure white */
+    --color-text-secondary: #FFFFFF; /* pure white */
+    
+    /* High contrast brand specific */
+    --color-ocean-deep: #000000; /* pure black */
+    --color-ocean-surface: #808080; /* medium gray */
+    --color-discovery-teal: #00FFFF; /* cyan */
+    --color-breakthrough-orange: #FFFF00; /* yellow */
+    --color-research-blue: #00FFFF; /* cyan */
+    
+    /* High contrast shadows */
+    --shadow-sm: 0 1px 2px 0 rgba(255, 255, 255, 0.8);
+    --shadow-md: 0 4px 6px -1px rgba(255, 255, 255, 0.8), 0 2px 4px -1px rgba(255, 255, 255, 0.8);
+    --shadow-lg: 0 10px 15px -3px rgba(255, 255, 255, 0.8), 0 4px 6px -2px rgba(255, 255, 255, 0.8);
+    --shadow-xl: 0 20px 25px -5px rgba(255, 255, 255, 0.8), 0 10px 10px -5px rgba(255, 255, 255, 0.8);
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-inter font-semibold text-text-primary;
+  }
+
+  p, span, div {
+    @apply font-inter text-text-primary;
+  }
+
+  .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .font-inter {
+    font-family: 'Inter', sans-serif;
+  }
+
+  /* Custom animations for ocean theme */
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+
+  @keyframes ripple {
+    0% { transform: scale(0); opacity: 1; }
+    100% { transform: scale(4); opacity: 0; }
+  }
+
+  @keyframes pulse-gentle {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+  }
+
+  @keyframes wave {
+    0% { transform: scaleX(1); }
+    50% { transform: scaleX(1.1); }
+    100% { transform: scaleX(1); }
+  }
+
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  .animate-ripple {
+    animation: ripple 0.6s linear;
+  }
+
+  .animate-pulse-gentle {
+    animation: pulse-gentle 2s ease-in-out infinite alternate;
+  }
+
+  .animate-wave {
+    animation: wave 0.6s ease-in-out;
+  }
+
+  /* Scrollbar styling */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--color-muted);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-border);
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-text-secondary);
+  }
+}
